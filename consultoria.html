@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R V Wierzba — Automação de Processos &amp; IA Sob Medida para Empresas</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B132B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%2338BDF8' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='32' y='39' font-family='sans-serif' font-weight='700' font-size='20' fill='%23F8FAFC' text-anchor='middle' letter-spacing='-1'%3ERVW%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Consultoria e engenharia de automação sob medida com Inteligência Artificial para pequenas e médias empresas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B132B;
+      --surface: #0F1938;
+      --surface-alt: #080E21;
+      --border: rgba(248, 250, 252, 0.11);
+      --border-strong: rgba(248, 250, 252, 0.22);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --body: #CBD5E1;
+      --accent: #38BDF8;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.65;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 19, 43, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 35%;
+      object-fit: cover;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .nav a:hover { color: var(--text); }
+
+    .nav-pill {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      max-width: 24ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--body);
+      max-width: 64ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 7px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-solid:hover { background: var(--accent); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .anti-pitch-box {
+      padding: 16px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      color: var(--body);
+      max-width: 72ch;
+    }
+
+    .anti-pitch-box strong { color: var(--text); }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--body);
+      max-width: 66ch;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    /* Diagnostic Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .slider-group {
+      margin-bottom: 20px;
+    }
+
+    .slider-group:last-child { margin-bottom: 0; }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+
+    .slider-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .calc-result {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .result-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .result-main {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .result-sub {
+      font-size: 0.88rem;
+      color: var(--body);
+      margin-bottom: 16px;
+    }
+
+    .result-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Scenarios (Case Architecture) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .scenario-card {
+      padding: 22px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scenario-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+
+    .scenario-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .scenario-block {
+      font-size: 0.88rem;
+      color: var(--body);
+    }
+
+    .scenario-block span {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+
+    /* Method Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--body);
+    }
+
+    /* Self-check checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 72ch;
+    }
+
+    .check-item {
+      padding: 14px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.92rem;
+      color: var(--body);
+    }
+
+    .check-item strong { color: var(--text); }
+
+    /* Footer */
+    footer {
+      padding: 48px 0 60px;
+    }
+
+    .cta-box {
+      padding: 28px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cta-box h2 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      font-size: 0.92rem;
+      color: var(--body);
+      max-width: 52ch;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .calc-grid,
+      .cards-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <img src="logo_rvwierzba.jpeg" alt="R V Wierzba" class="brand-badge" />
+        <span>R V Wierzba</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação">
+        <a href="#diagnostico">Impacto Operacional</a>
+        <a href="#exemplos">Na Prática</a>
+        <a href="#metodo">Como Funciona</a>
+        <a href="#contato">Diagnóstico</a>
+      </nav>
+
+      <a href="index.html" class="nav-pill">Perfil Técnico ↗</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <p class="hero-eyebrow">Automação de Processos &amp; IA Sob Medida para Empresas</p>
+      <h1>Sua equipe não deveria gastar horas fazendo trabalho de robô.</h1>
+      <p class="hero-lead">
+        Eu ajudo pequenas e médias empresas a eliminar tarefas manuais e repetitivas conectando as ferramentas que você já usa hoje — WhatsApp, planilhas, e-mail, PDFs e seu sistema atual — com automações e Inteligência Artificial desenhadas para a sua operação.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/5511950798396?text=Ol%C3%A1%20Rafael%2C%20quero%20entender%20como%20automatizar%20um%20processo%20na%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn-solid">Agendar conversa de diagnóstico ↗</a>
+        <a href="#diagnostico" class="btn-outline">Calcular tempo gasto hoje</a>
+      </div>
+
+      <div class="anti-pitch-box">
+        <strong>Sem sistema engessado de prateleira:</strong> você não precisa trocar o ERP que já funciona nem adaptar sua empresa a um software pronto. O trabalho começa entendendo o seu fluxo real para construir exatamente a ponte que falta.
+      </div>
+    </section>
+
+    <section id="diagnostico">
+      <div class="section-eyebrow">Raio-X Rápido</div>
+      <h2 class="section-title">Quanto custa manter processos manuais na sua rotina?</h2>
+      <p class="section-desc">
+        Ajuste os controles abaixo para estimar quanto tempo e orçamento da sua equipe ficam presos em tarefas como copiar dados entre sistemas, responder dúvidas repetidas ou conferir planilhas manualmente.
+      </p>
+
+      <div class="calc-grid">
+        <div>
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="peopleRange" class="slider-label">Pessoas envolvidas em tarefas repetitivas</label>
+              <span id="peopleVal" class="slider-val">2 pessoas</span>
+            </div>
+            <input id="peopleRange" type="range" min="1" max="15" value="2" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="hoursRange" class="slider-label">Horas por dia gastas por pessoa (Ctrl+C / Ctrl+V, conferência, triagem)</label>
+              <span id="hoursVal" class="slider-val">1,5 h/dia</span>
+            </div>
+            <input id="hoursRange" type="range" min="0.5" max="6" step="0.5" value="1.5" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="costRange" class="slider-label">Custo médio por hora da operação (salário + encargos)</label>
+              <span id="costVal" class="slider-val">R$ 35/h</span>
+            </div>
+            <input id="costRange" type="range" min="20" max="120" step="5" value="35" />
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div>
+            <div class="result-kicker">CUSTO OCULTO ESTIMADO</div>
+            <div id="annualHours" class="result-main">792 horas/ano</div>
+            <div id="annualCost" class="result-sub">Cerca de R$ 27.720 por ano dedicados a tarefas operacionais repetitivas.</div>
+          </div>
+          <div class="result-note">
+            O objetivo de uma automação sob medida não é substituir pessoas — é liberar sua equipe para atender clientes, vender e resolver exceções.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exemplos">
+      <div class="section-eyebrow">Arquitetura Sob Medida</div>
+      <h2 class="section-title">Não vendo um produto pronto. Resolvo gargalos como estes:</h2>
+      <p class="section-desc">
+        Cada empresa opera de um jeito. Abaixo estão exemplos reais de como estruturo soluções personalizadas conforme a necessidade de cada operação:
+      </p>
+
+      <div class="cards-grid">
+        <article class="scenario-card">
+          <div class="scenario-tag">01 · DOCUMENTOS &amp; DIGITAÇÃO</div>
+          <h3 class="scenario-title">Leitura automática de pedidos, notas e formulários</h3>
+          <div class="scenario-block">
+            <span>O gargalo comum:</span>
+            A equipe recebe PDFs, fotos ou documentos pelo WhatsApp/e-mail e precisa digitar tudo manualmente no sistema, gerando demora e erro humano.
+          </div>
+          <div class="scenario-block">
+            <span>A solução sob medida:</span>
+            Fluxo com IA de visão que extrai os dados automaticamente, aplica as regras de cálculo do negócio e pede apenas um "OK" humano antes de lançar.
+          </div>
+        </article>
+
+        <article class="scenario-card">
+          <div class="scenario-tag">02 · CONHECIMENTO INTERNO</div>
+          <h3 class="scenario-title">Assistente interno treinado nas regras da empresa</h3>
+          <div class="scenario-block">
+            <span>O gargalo comum:</span>
+            Gestores interrompidos o dia inteiro para responder dúvidas sobre tabelas de preço, contratos, políticas internas ou procedimentos técnicos.
+          </div>
+          <div class="scenario-block">
+            <span>A solução sob medida:</span>
+            Busca inteligente conectada apenas aos documentos autorizados da empresa, respondendo com precisão e citando a fonte exata — sem inventar informação.
+          </div>
+        </article>
+
+        <article class="scenario-card">
+          <div class="scenario-tag">03 · PLANILHAS CRÍTICAS</div>
+          <h3 class="scenario-title">Substituição de planilhas complexas e frágeis</h3>
+          <div class="scenario-block">
+            <span>O gargalo comum:</span>
+            Metas, comissões, compras ou fechamentos controlados em dezenas de planilhas soltas, sem histórico de quem alterou o quê.
+          </div>
+          <div class="scenario-block">
+            <span>A solução sob medida:</span>
+            Sistema web leve e direto ao ponto, desenhado exatamente com a lógica da sua empresa, trilha de auditoria e apoio de IA para justificar exceções.
+          </div>
+        </article>
+
+        <article class="scenario-card">
+          <div class="scenario-tag">04 · INTEGRAÇÃO ENTRE SISTEMAS</div>
+          <h3 class="scenario-title">Ponte automática entre ferramentas que não conversam</h3>
+          <div class="scenario-block">
+            <span>O gargalo comum:</span>
+            O comercial fecha no WhatsApp ou CRM, o financeiro lança no ERP e alguém precisa conferir tudo na mão para não perder prazo ou cobrança.
+          </div>
+          <div class="scenario-block">
+            <span>A solução sob medida:</span>
+            Integrações automáticas entre APIs, bancos de dados, WhatsApp e e-mail, enviando alertas e relatórios prontos no horário definido.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="metodo">
+      <div class="section-eyebrow">Processo de Trabalho</div>
+      <h2 class="section-title">Como começamos sem risco e sem burocracia</h2>
+      <p class="section-desc">
+        Em vez de projetos longos de meses antes de ver qualquer resultado, trabalhamos em etapas curtas e validadas na prática.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">ETAPA 01</div>
+          <h3 class="step-title">Conversa de Diagnóstico</h3>
+          <p class="step-desc">
+            Em 30 minutos mapeamos um processo da sua operação para identificar onde está o maior desperdício de tempo e se automação ou IA realmente faz sentido ali.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">ETAPA 02</div>
+          <h3 class="step-title">Primeiro Fluxo em Produção</h3>
+          <p class="step-desc">
+            Desenvolvemos uma entrega focada em resolver um único gargalo prioritário, integrada às ferramentas que sua equipe já utiliza no dia a dia.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">ETAPA 03</div>
+          <h3 class="step-title">Validação &amp; Expansão</h3>
+          <p class="step-desc">
+            Com o primeiro fluxo rodando e economizando horas reais da equipe, você decide se quer manter apenas a sustentação ou automatizar o próximo setor.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-eyebrow">Quando Faz Sentido</div>
+      <h2 class="section-title">3 sinais de que sua empresa está pronta para automatizar</h2>
+      <div class="check-list">
+        <div class="check-item">
+          <strong>1. Dependência de conferência manual:</strong> se um processo trava ou atrasa quando uma pessoa específica tira férias ou fica sobrecarregada.
+        </div>
+        <div class="check-item">
+          <strong>2. Retrabalho entre ferramentas:</strong> quando a mesma informação precisa ser digitada em dois ou três lugares diferentes todos os dias.
+        </div>
+        <div class="check-item">
+          <strong>3. Demora para responder o cliente:</strong> quando orçamentos, triagens ou consultas dependem de alguém procurar dados espalhados antes de dar retorno.
+        </div>
+      </div>
+    </section>
+
+    <footer id="contato">
+      <div class="cta-box">
+        <div>
+          <h2>Quer descobrir onde a automação faz sentido no seu negócio?</h2>
+          <p>
+            Me chame para uma conversa objetiva de 30 minutos. Sem compromisso e sem jargão técnico — analisamos seu processo atual e eu te mostro o que dá para resolver.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://wa.me/5511950798396?text=Ol%C3%A1%20Rafael%2C%20vi%20sua%20p%C3%A1gina%20de%20consultoria%20e%20gostaria%20de%20conversar%20sobre%20processos%20na%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn-solid">Falar no WhatsApp ↗</a>
+          <a href="mailto:rafaelwierzba@gmail.com?subject=Diagn%C3%B3stico%20de%20Automa%C3%A7%C3%A3o%20e%20IA" class="btn-outline">Enviar e-mail</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const peopleRange = document.getElementById('peopleRange');
+    const hoursRange = document.getElementById('hoursRange');
+    const costRange = document.getElementById('costRange');
+
+    const peopleVal = document.getElementById('peopleVal');
+    const hoursVal = document.getElementById('hoursVal');
+    const costVal = document.getElementById('costVal');
+    const annualHours = document.getElementById('annualHours');
+    const annualCost = document.getElementById('annualCost');
+
+    function updateCalc() {
+      const people = Number(peopleRange.value);
+      const hours = Number(hoursRange.value);
+      const cost = Number(costRange.value);
+
+      peopleVal.textContent = people === 1 ? '1 pessoa' : `${people} pessoas`;
+      hoursVal.textContent = `${hours.toFixed(1).replace('.', ',')} h/dia`;
+      costVal.textContent = `R$ ${cost}/h`;
+
+      // 22 dias úteis/mês * 12 meses = 264 dias úteis/ano
+      const totalHours = Math.round(people * hours * 264);
+      const totalCost = Math.round(totalHours * cost);
+
+      annualHours.textContent = `${totalHours.toLocaleString('pt-BR')} horas/ano`;
+      annualCost.textContent = `Cerca de R$ ${totalCost.toLocaleString('pt-BR')} por ano dedicados a tarefas operacionais repetitivas.`;
+    }
+
+    [peopleRange, hoursRange, costRange].forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+  </script>
+</body>
+</html>
