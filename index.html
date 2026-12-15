@@ -195,6 +195,11 @@
       color: var(--text);
     }
 
+    .nav-accent {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
     .nav-right {
       display: flex;
       align-items: center;
@@ -239,6 +244,10 @@
     .mobile-nav a {
       color: var(--muted);
       font-size: 0.92rem;
+    }
+
+    .mobile-nav a.nav-accent {
+      color: var(--accent);
     }
 
     /* Hero */
@@ -708,6 +717,7 @@
         <a href="#skills" data-i18n="nav_skills">Tecnologias</a>
         <a href="#education" data-i18n="nav_education">Formação</a>
         <a href="#contact" data-i18n="nav_contact">Contato</a>
+        <a href="consultoria.html" class="nav-accent" data-i18n="nav_consulting">Para Empresas ↗</a>
       </nav>
 
       <div class="nav-right">
@@ -721,6 +731,7 @@
       <a href="#skills" data-i18n="nav_skills">Tecnologias</a>
       <a href="#education" data-i18n="nav_education">Formação</a>
       <a href="#contact" data-i18n="nav_contact">Contato</a>
+      <a href="consultoria.html" class="nav-accent" data-i18n="nav_consulting">Para Empresas ↗</a>
     </div>
   </header>
 
@@ -872,6 +883,7 @@
         nav_skills: 'Tecnologias',
         nav_education: 'Formação',
         nav_contact: 'Contato',
+        nav_consulting: 'Para Empresas ↗',
         hero_role: 'Engenharia de Software Full Stack · IA Aplicada (LLMs, RAG e Agentes)',
         hero_bio: 'Desenvolvedor full stack desde 2020 construindo sistemas corporativos de ponta a ponta — da arquitetura ao deploy. Trabalho com C#/.NET, TypeScript, PHP e Python conforme o problema exige, com foco atual em IA aplicada a produto (RAG com banco vetorial, guardrails, agentes e modelos locais).',
         hero_location: 'Piracaia - SP, Brasil (Remoto / Híbrido)',
@@ -1044,6 +1056,7 @@
         nav_skills: 'Tech Stack',
         nav_education: 'Education',
         nav_contact: 'Contact',
+        nav_consulting: 'For Businesses ↗',
         hero_role: 'Full Stack Software Engineering · Applied AI (LLMs, RAG & Agents)',
         hero_bio: 'Full stack engineer since 2020 building enterprise systems end to end — from architecture to production. I work with C#/.NET, TypeScript, PHP, and Python based on the problem, currently focused on applied AI (RAG with vector stores, guardrails, agents, and local models).',
         hero_location: 'Piracaia - SP, Brazil (Remote / Hybrid)',
